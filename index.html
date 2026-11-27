@@ -6,7 +6,7 @@
 <title>AI in Our Classrooms</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a cheerful children's storybook for teachers, warm and clear, never noisy
    IDEA a board-game path through the session; each section is a stop, a lantern mascot (Noor) walks you along
@@ -120,9 +120,83 @@ input,select{font:16px Nunito,sans-serif;width:100%;padding:11px 14px;border-rad
 .end{background:var(--sun);color:#17283a;text-align:left}
 .end h2{color:#17283a}
 .end .lead{color:#3d3a2a}
+.end .chip{background:#fff;color:#17283a;border:2px solid #17283a;font-size:16px;padding:8px 16px}
 footer{background:#17283a;color:#cfe0e4;padding:26px max(5vw,16px);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 .small{font-size:14px;color:var(--soft)}
+.story{background:var(--skyband)}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;font:700 16px "Baloo 2",sans-serif;border-radius:99px;padding:5px 16px 4px 10px;margin-bottom:12px}
+.badge svg{width:20px;height:20px}
+.st{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,56px);margin-top:30px;align-items:start}
+.art{position:sticky;top:24px;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:22px;display:grid;justify-items:center;gap:6px;text-align:center}
+.raa{width:min(100%,280px);aspect-ratio:1;border-radius:50%;background:#16a9b0;border:6px solid #fff;outline:3px solid #16a9b0;display:grid;place-items:center;position:relative;box-shadow:inset 0 -14px 0 rgba(0,0,0,.08)}
+.raa span{font:700 clamp(120px,16vw,170px)/1 Amiri,"Noto Naskh Arabic",serif;color:#fff;transform:translateY(-16%)}
+.raa .trophy{position:absolute;right:-6px;bottom:-6px;width:34%;height:auto;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 6px 0 rgba(0,0,0,.18));animation:shine 3s ease-in-out infinite}
+@keyframes shine{50%{transform:rotate(-6deg) scale(1.05)}}
+.art .cap{font:800 22px "Baloo 2",sans-serif;margin-top:12px;line-height:1.15}
+.art .small{margin:0}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:23px;top:20px;bottom:20px;width:6px;border-radius:6px;background:repeating-linear-gradient(var(--sky) 0 10px,transparent 10px 18px)}
+.tl li{position:relative;padding:0 0 22px 70px}
+.tl li i{position:absolute;left:0;top:0;width:52px;height:52px;border-radius:50%;background:var(--card);border:4px solid var(--sky);display:grid;place-items:center;font:800 15px "Baloo 2",sans-serif;font-style:normal;color:var(--sky);transition:transform .3s cubic-bezier(.3,1.8,.5,1),background .3s}
+.tl li:hover i{transform:scale(1.15) rotate(-8deg);background:var(--sun);color:#17283a;border-color:var(--sun)}
+.tl li.win i{background:var(--coral);border-color:var(--coral);color:#fff}
+.tl h3{font-size:21px;padding-top:4px}
+.tl p{color:var(--soft);font-size:16px}
+.tl li.win h3{color:var(--coral)}
+.take{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.take div{background:var(--card);border-radius:16px;padding:12px 14px;border:2px solid var(--line);font-weight:700;font-size:15px}
+.take b{display:block;font:800 20px "Baloo 2",sans-serif;color:var(--sky)}
+@media(max-width:820px){.st{grid-template-columns:minmax(0,1fr)}.art{position:static}.take{grid-template-columns:minmax(0,1fr)}}
+/* motion and interaction */
+#prog{position:fixed;top:0;left:0;height:5px;width:100%;background:var(--sun);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sky span{position:absolute;color:#fff;opacity:.5;animation:twinkle 4s ease-in-out infinite}
+.sky svg{display:block}
+@keyframes twinkle{0%,100%{opacity:.15;transform:translateY(0) scale(.8)}50%{opacity:.7;transform:translateY(-8px) scale(1)}}
+.hero .wrap{position:relative}
+.card,.ev,.ing{transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s,border-color .25s}
+.card:hover,.ev:hover,.ing:hover,.ing.on{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 10px 0 color-mix(in srgb,var(--sky) 22%,transparent);border-color:var(--sky)}
+.grid2>.card:nth-child(even):hover,.ev:nth-child(even):hover,.tool:nth-child(even):hover{transform:translateY(-6px) rotate(.4deg)}
+.ev:hover i,.tool:hover .ico,.ing:hover svg,.ing.on svg,.rule:hover .ico{animation:wiggle .5s ease}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) scale(1.1)}60%{transform:rotate(8deg) scale(1.1)}}
+.ing{cursor:default}
+#p-good span{border-radius:6px;transition:background .25s,box-shadow .25s}
+#p-good.k-who [data-k=who],#p-good.k-goal [data-k=goal],#p-good.k-know [data-k=know],#p-good.k-shape [data-k=shape]{background:var(--sun);color:#17283a;box-shadow:0 0 0 3px var(--sun)}
+.hint{font-size:14px;color:var(--soft);margin-top:8px}
+.bar i{transition:width 1.1s cubic-bezier(.2,.9,.3,1)}
+.row:hover .bar i{filter:brightness(1.12)}
+.row{border-radius:10px;transition:background .2s}
+.row:hover{background:var(--track)}
+.chip{transition:transform .2s}
+.chip:hover{transform:translateY(-3px) rotate(-2deg)}
+.fig .stn{transform-box:fill-box;transform-origin:center;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.fig .stn:hover,.fig .stn:focus-visible{transform:translateY(-6px) scale(1.1)}
+.fig .stn.done circle:nth-of-type(1){filter:saturate(1.2)}
+.fig .ants{animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-28}}
+#tok{pointer-events:none;transition:transform .9s cubic-bezier(.5,1.4,.5,1)}
+#tok .halo{animation:halo 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes halo{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.8);opacity:0}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.ring.hurry{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+#glow{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.95}}
+#eyes{transition:transform .15s}
+.blink #eyes ellipse{transform-box:fill-box;transform-origin:center;animation:blink .18s ease}
+@keyframes blink{50%{transform:scaleY(.1)}}
+.lamp.hop svg{animation:hop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{0%{transform:none}35%{transform:translateY(-22px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}100%{transform:none}}
+.lamp:hover svg{transform:rotate(-5deg) scale(1.05);transition:transform .25s}
+.bubble.pop{animation:pop .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{0%{transform:scale(.85);opacity:.4}100%{transform:none;opacity:1}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40;width:100%;height:100%}
+.ideas button{transition:transform .2s,background .2s}
+.ideas button:hover{transform:translateY(-3px)}
+.gap .big{display:inline-block}
+@media (prefers-reduced-motion:reduce){.sky span,.fig .ants,#tok .halo,#glow,.ring.hurry{animation:none}.rv{opacity:1;transform:none;transition:none}.card:hover,.ev:hover,.ing:hover{transform:none}.lamp.hop svg,.bubble.pop{animation:none}}
 /* mascot */
 #noor{position:fixed;right:max(16px,2vw);bottom:16px;z-index:20;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
 #noor>*{pointer-events:auto}
@@ -145,7 +219,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 </head>
 <body>
 
+<div id="prog"></div><canvas id="fx"></canvas>
 <section class="band hero" id="s0">
+  <div class="sky" id="sky"></div>
   <div class="wrap">
     <h1>AI in Our Classrooms</h1>
     <p class="sub">A friendly, hands-on afternoon for the HDIS teaching team: what AI can do for us, how to ask it well, and how to use it wisely.</p>
@@ -183,25 +259,55 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     <p class="lead">AI doesn't know your class. Give it what a new supply teacher would need, and generic answers turn into useful ones.</p>
     <div class="grid2">
       <div class="card"><span class="tag bad">What most people type</span><div class="prompt">Make a worksheet about the water cycle.</div><p class="small">Result: a generic page pitched at no one in particular.</p></div>
-      <div class="card"><span class="tag good">With context</span><div class="prompt" id="p-good">I teach Grade 2 at a small Islamic school in Hamilton. 6 of my 18 students are beginner ESL learners (Arabic and Urdu speakers). Yesterday we watched drops form on a cold glass of ice water.
+      <div class="card"><span class="tag good">With context</span><div class="prompt" id="p-good">I teach <span data-k="who">Grade 2 at a small Islamic school in Hamilton. 6 of my 18 students are beginner ESL learners (Arabic and Urdu speakers).</span> <span data-k="know">Yesterday we watched drops form on a cold glass of ice water.</span>
 
-Make a one-page worksheet on evaporation, condensation and precipitation:
-- 4 picture-labelling questions
+<span data-k="goal">Make a one-page worksheet on evaporation, condensation and precipitation:</span>
+<span data-k="shape">- 4 picture-labelling questions
 - 3 fill-in-the-blanks with a word bank
 - 1 "draw what you saw" box
-Use short sentences (8 words or fewer) and simple words.</div><div class="actions"><button class="ghost" data-copy="p-good">Copy prompt</button></div></div>
+Use short sentences (8 words or fewer) and simple words.</span></div><div class="actions"><button class="ghost" data-copy="p-good">Copy prompt</button></div></div>
     </div>
-    <h3 style="margin-top:36px">The recipe: five ingredients</h3>
+    <h3 style="margin-top:36px">The recipe: five ingredients</h3><p class="hint">Point at an ingredient to light it up in the prompt above.</p>
     <div class="recipe">
-      <div class="ing"><svg viewBox="0 0 44 44"><circle cx="22" cy="15" r="8" fill="#16a9b0"/><path d="M8 40c0-9 6-14 14-14s14 5 14 14z" fill="#16a9b0"/></svg><h3>Who</h3><p>Grade, class size, ESL or support needs.</p></div>
-      <div class="ing"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="#f2584a"/><circle cx="22" cy="22" r="11" fill="#fff"/><circle cx="22" cy="22" r="5" fill="#f2584a"/></svg><h3>Goal</h3><p>What should students know or do afterwards?</p></div>
-      <div class="ing"><svg viewBox="0 0 44 44"><rect x="6" y="8" width="14" height="30" rx="3" fill="#ffc83d"/><rect x="24" y="8" width="14" height="30" rx="3" fill="#16a9b0"/><path d="M6 14h14M24 14h14" stroke="#17283a" stroke-width="2" opacity=".3"/></svg><h3>Know</h3><p>What they've already done or learned.</p></div>
-      <div class="ing"><svg viewBox="0 0 44 44"><rect x="9" y="5" width="26" height="34" rx="4" fill="#16a9b0"/><path d="M14 14h16M14 21h16M14 28h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3>Shape</h3><p>Format, length, number of questions, reading level.</p></div>
-      <div class="ing"><svg viewBox="0 0 44 44"><path d="M22 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc83d" stroke="#e0a400" stroke-width="2" stroke-linejoin="round"/></svg><h3>Example</h3><p>Paste one you like, or describe the tone.</p></div>
+      <div class="ing" tabindex="0" data-k="who"><svg viewBox="0 0 44 44"><circle cx="22" cy="15" r="8" fill="#16a9b0"/><path d="M8 40c0-9 6-14 14-14s14 5 14 14z" fill="#16a9b0"/></svg><h3>Who</h3><p>Grade, class size, ESL or support needs.</p></div>
+      <div class="ing" tabindex="0" data-k="goal"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="#f2584a"/><circle cx="22" cy="22" r="11" fill="#fff"/><circle cx="22" cy="22" r="5" fill="#f2584a"/></svg><h3>Goal</h3><p>What should students know or do afterwards?</p></div>
+      <div class="ing" tabindex="0" data-k="know"><svg viewBox="0 0 44 44"><rect x="6" y="8" width="14" height="30" rx="3" fill="#ffc83d"/><rect x="24" y="8" width="14" height="30" rx="3" fill="#16a9b0"/><path d="M6 14h14M24 14h14" stroke="#17283a" stroke-width="2" opacity=".3"/></svg><h3>Know</h3><p>What they've already done or learned.</p></div>
+      <div class="ing" tabindex="0" data-k="shape"><svg viewBox="0 0 44 44"><rect x="9" y="5" width="26" height="34" rx="4" fill="#16a9b0"/><path d="M14 14h16M14 21h16M14 28h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3>Shape</h3><p>Format, length, number of questions, reading level.</p></div>
+      <div class="ing" tabindex="0" data-k="ex"><svg viewBox="0 0 44 44"><path d="M22 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc83d" stroke="#e0a400" stroke-width="2" stroke-linejoin="round"/></svg><h3>Example</h3><p>Paste one you like, or describe the tone.</p></div>
     </div>
     <div class="card" style="margin-top:22px">
       <h3>Bonus tip: let it interview you</h3>
       <p>End any prompt with: <b>"Before you start, ask me any questions you need to do this well."</b> AI will ask for the context you forgot to give.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band story" id="story">
+  <div class="wrap">
+    <div class="badge"><svg viewBox="0 0 20 20"><path d="M10 1l2.6 6 6.4.6-4.9 4.3 1.5 6.3L10 15l-5.6 3.2 1.5-6.3L1 7.6l6.4-.6z" fill="#ffc83d"/></svg>A story from our school</div>
+    <h2>One good prompt, one determined student, and a first-place recitation</h2>
+    <div class="st">
+      <div class="art">
+        <div class="raa" aria-hidden="true"><span>ر</span>
+          <svg class="trophy" viewBox="0 0 80 90"><path d="M18 8h44v18a22 22 0 0 1-44 0z" fill="#ffc83d"/><path d="M40 8h22v18a22 22 0 0 1-22 22z" fill="#e0a400"/><path d="M18 14H8q0 18 14 20M62 14h10q0 18-14 20" fill="none" stroke="#e0a400" stroke-width="5"/><rect x="35" y="46" width="10" height="16" fill="#e0a400"/><rect x="22" y="62" width="36" height="10" rx="3" fill="#f2584a"/><rect x="16" y="72" width="48" height="12" rx="4" fill="#17283a"/><text x="40" y="32" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="18" fill="#17283a">1st</text></svg>
+        </div>
+        <p class="cap">From a missing Raa to first place in Surah Al-Muzzammil</p>
+        <p class="small">Masjid Salam Qur'an competition, Brampton</p>
+      </div>
+      <div>
+        <ol class="tl">
+          <li><i>Start</i><h3>The challenge</h3><p>A student couldn't pronounce the Raa (ر). It's called rhotacism, and it also affected other letters made with the tip of the tongue. For a student of the Qur'an, that matters a lot.</p></li>
+          <li><i>Ask</i><h3>One detailed request</h3><p>I described the problem to ChatGPT and asked for a plan. It gave me a full schedule: which exercises, how many reps, how long, and how often.</p></li>
+          <li><i>2 wk</i><h3>Two weeks later</h3><p>His tongue was stronger and he could do the exercises properly. We practised in class every day in front of a mirror.</p></li>
+          <li><i>Later</i><h3>A few months later</h3><p>He fixed it, and began pronouncing the Raa accurately.</p></li>
+          <li class="win"><i>1st</i><h3>That summer: first place</h3><p>He entered the Masjid Salam Qur'an competition in Brampton and won first place in Surah Al-Muzzammil. Alhamdulillah.</p></li>
+        </ol>
+        <div class="take">
+          <div><b>AI</b>made the plan in minutes</div>
+          <div><b>The teacher</b>kept it going every day</div>
+          <div><b>The student</b>did the hard work</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -271,8 +377,8 @@ Use short sentences (8 words or fewer) and simple words.</div><div class="action
   <div class="wrap">
     <h2>One thing you'll try this week</h2>
     <p class="lead">Before you leave, tell the person next to you one task you'll hand to AI before next Friday. Small and real is perfect.</p>
-    <div class="chips"><span class="chip" style="background:#fff">A worksheet for next week</span><span class="chip" style="background:#fff">Report card comment drafts</span><span class="chip" style="background:#fff">A leveled reading for ESL</span><span class="chip" style="background:#fff">A class game built with Claude</span><span class="chip" style="background:#fff">A parent newsletter</span></div>
-    <p style="margin-top:26px;font:800 26px 'Baloo 2',sans-serif">Jazakum Allahu khayran for learning together!</p>
+    <div class="chips"><span class="chip">A worksheet for next week</span><span class="chip">Report card comment drafts</span><span class="chip">A leveled reading for ESL</span><span class="chip">A class game built with Claude</span><span class="chip">A parent newsletter</span></div>
+    <p style="margin-top:26px;font:800 26px 'Baloo 2',sans-serif">Jazakum Allahu khayran for learning together!</p><div class="actions"><button class="ghost" id="party" style="background:#fff;color:#17283a">Celebrate</button></div>
   </div>
 </section>
 
@@ -288,7 +394,7 @@ Use short sentences (8 words or fewer) and simple words.</div><div class="action
       <path d="M26 46q26-22 52 0z" fill="#16a9b0"/><path d="M52 30q14 6 26 16H52z" fill="#0e8a90"/>
       <rect x="22" y="44" width="60" height="8" rx="4" fill="#f2584a"/>
       <path d="M24 52h56l-6 70H30z" fill="#16a9b0"/><path d="M52 52h28l-6 70H52z" fill="#0e8a90"/>
-      <rect x="32" y="60" width="40" height="52" rx="14" fill="#ffe27a"/><rect x="32" y="60" width="40" height="52" rx="14" fill="#fff6c9" opacity=".5"/>
+      <rect x="32" y="60" width="40" height="52" rx="14" fill="#ffe27a"/><rect id="glow" x="32" y="60" width="40" height="52" rx="14" fill="#fff6c9" opacity=".35"/>
       <g id="eyes"><ellipse cx="44" cy="80" rx="4" ry="5.5" fill="#17283a"/><ellipse cx="60" cy="80" rx="4" ry="5.5" fill="#17283a"/><circle cx="45.5" cy="78" r="1.6" fill="#fff"/><circle cx="61.5" cy="78" r="1.6" fill="#fff"/></g>
       <path d="M45 93q7 7 14 0" fill="none" stroke="#17283a" stroke-width="3" stroke-linecap="round"/>
       <circle cx="38" cy="90" r="4" fill="#f2584a" opacity=".45"/><circle cx="66" cy="90" r="4" fill="#f2584a" opacity=".45"/>
@@ -307,6 +413,7 @@ const lines=[
 "Assalamu alaikum! I'm Noor, your lantern guide. We'll walk this path one stop at a time. Press Next stop, or use the arrow keys.",
 "You told us a lot! Notice the gap: we feel confident with prompts, yet answers still come back generic. Let's fix that.",
 "Here's the big secret. It isn't fancy words, it's context. Try both prompts live and compare the results.",
+"This really happened at our school! One detailed request, daily practice, and a student found his Raa. Alhamdulillah!",
 "Time to open the toolbox! Each tool has one superpower. NotebookLM answers only from your own documents.",
 "Your turn to dream it up! Tap an idea or type your own, copy the prompt, and paste it into Claude.",
 "Hands on keyboards! Start the timer and pick a starter prompt. I'll light the way.",
@@ -316,7 +423,7 @@ const bars={
 want:[["Exploring AI tools",7],["Engaging class activities",4],["Appropriate student use",4],["Reducing workload",3],["Assessments and rubrics",2]],
 use:[["Worksheets",6],["Report card comments",5],["Teaching ideas",4],["Lesson planning",3],["Research and explaining",3]],
 worry:[["Answers too general",3,1],["Inaccurate answers",3,1],["Over-reliance on AI",3],["Which tools to use",3],["Islamic content accuracy",2]]};
-const fill=(id,d)=>{document.getElementById(id).innerHTML=d.map(([l,v,h])=>`<div class="row"><span>${l}</span><div class="bar"><i class="${h?'hot':''}" style="width:${v/7*100}%"></i></div><span>${v}/7</span></div>`).join('')};
+const fill=(id,d)=>{document.getElementById(id).innerHTML=d.map(([l,v,h])=>`<div class="row"><span>${l}</span><div class="bar"><i class="${h?'hot':''}" style="width:0" data-w="${v/7*100}%"></i></div><span>${v}/7</span></div>`).join('')};
 fill('b-want',bars.want);fill('b-use',bars.use);fill('b-worry',bars.worry);
 document.getElementById('chips').innerHTML=[["ChatGPT",6],["Gemini",4],["Canva AI",3],["Claude",2],["NotebookLM",0],["Copilot",0],["Perplexity",0]].map(([n,v])=>`<span class="chip ${v?'':'zero'}">${n} · ${v}</span>`).join('');
 
@@ -373,9 +480,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy
 
 let total=900,left=900,tick=null;
 const clock=document.getElementById('clock'),arc=document.getElementById('arc'),go=document.getElementById('t-go');
-const show=()=>{clock.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;arc.setAttribute('stroke-dasharray',`${left/total*100} 100`)};
+const ringEl=document.querySelector('.ring');
+const show=()=>{ringEl.classList.toggle('hurry',!!tick&&left<=60&&left>0);clock.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;arc.setAttribute('stroke-dasharray',`${left/total*100} 100`)};
 const stop=()=>{clearInterval(tick);tick=null;go.textContent=left?'Start':'Done!'};
-go.addEventListener('click',()=>{if(tick){stop();return}if(!left)left=total;go.textContent='Pause';tick=setInterval(()=>{left--;show();if(left<=0)stop()},1000)});
+go.addEventListener('click',()=>{if(tick){stop();return}if(!left)left=total;go.textContent='Pause';tick=setInterval(()=>{left--;show();if(left<=0){stop();show();burst()}},1000)});
 const setT=m=>{stop();total=left=m*60;go.textContent='Start';show()};
 document.getElementById('t-reset').addEventListener('click',()=>setT(total/60));
 document.getElementById('t-5').addEventListener('click',()=>setT(5));
@@ -384,29 +492,59 @@ show();
 
 const secs=[...document.querySelectorAll('section.band')];
 let cur=0;const say=document.getElementById('say'),nx=document.getElementById('next'),pv=document.getElementById('prev');
-const setCur=i=>{cur=i;say.textContent=lines[i];nx.textContent=i>=secs.length-1?'Back to top':'Next stop';pv.disabled=i===0;pv.style.opacity=i?1:.5};
+const setCur=i=>{const changed=i!==cur;cur=i;if(changed)react();try{moveTok()}catch(e){}say.textContent=lines[i];nx.textContent=i>=secs.length-1?'Back to top':'Next stop';pv.disabled=i===0;pv.style.opacity=i?1:.5};
 const goTo=i=>{i=(i+secs.length)%secs.length;secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setCur(i)};
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)setCur(secs.indexOf(en.target))})},{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(x=>io.observe(x));
 nx.addEventListener('click',()=>goTo(cur+1));pv.addEventListener('click',()=>goTo(cur-1));
 document.getElementById('lamp').addEventListener('click',()=>document.getElementById('noor').classList.toggle('hide'));
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key==='ArrowRight'||e.key==='n'){e.preventDefault();goTo(cur+1)}if(e.key==='ArrowLeft'||e.key==='p'){e.preventDefault();goTo(cur-1)}});
+
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lamp=document.getElementById('lamp'),bub=document.getElementById('bubble'),noor=document.getElementById('noor');
+function react(){if(RM)return;lamp.classList.remove('hop');bub.classList.remove('pop');void lamp.offsetWidth;lamp.classList.add('hop');bub.classList.add('pop');if(cur===secs.length-1&&!partied){partied=true;burst()}}
+let partied=false;
+setInterval(()=>{noor.classList.add('blink');setTimeout(()=>noor.classList.remove('blink'),200)},3800);
+const eyes=document.getElementById('eyes');
+addEventListener('pointermove',e=>{const b=lamp.getBoundingClientRect();const dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2);const d=Math.hypot(dx,dy)||1;eyes.style.transform=`translate(${dx/d*3}px,${dy/d*2.5}px)`},{passive:true});
+const prog=document.getElementById('prog');
+const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const sky=document.getElementById('sky');let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+sky.innerHTML=Array.from({length:22},(_,i)=>{const z=8+rnd()*16,star=i%5;return `<span style="left:${(52+rnd()*45).toFixed(1)}%;top:${(rnd()*48).toFixed(1)}%;animation-delay:${(rnd()*4).toFixed(2)}s;animation-duration:${(3+rnd()*3).toFixed(2)}s"><svg width="${z}" height="${z}" viewBox="0 0 20 20">${star?'<path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z" fill="#fff"/>':'<path d="M13 2a8 8 0 1 0 5 13A7 7 0 1 1 13 2z" fill="#ffc83d"/>'}</svg></span>`}).join('');
+const pg=document.getElementById('p-good');
+document.querySelectorAll('.ing').forEach(el=>{const k=el.dataset.k;const on=()=>{pg.className='prompt k-'+k;el.classList.add('on')},off=()=>{pg.className='prompt';el.classList.remove('on')};el.addEventListener('pointerenter',on);el.addEventListener('pointerleave',off);el.addEventListener('focus',on);el.addEventListener('blur',off)});
+pg.querySelectorAll('span[data-k]').forEach(sp=>{const ing=document.querySelector(`.ing[data-k=${sp.dataset.k}]`);sp.addEventListener('pointerenter',()=>{pg.className='prompt k-'+sp.dataset.k;ing.classList.add('on')});sp.addEventListener('pointerleave',()=>{pg.className='prompt';ing.classList.remove('on')})});
+const countUp=el=>{const m=el.textContent.match(/^(\d+)(.*)$/);if(!m||RM)return;const end=+m[1],rest=m[2];let t0=null;const step=ts=>{t0??=ts;const p=Math.min((ts-t0)/900,1);el.textContent=Math.round(end*p)+rest;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const rvo=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in');t.querySelectorAll('.bar i').forEach((b,j)=>setTimeout(()=>b.style.width=b.dataset.w,j*90));t.querySelectorAll('.big').forEach(countUp);rvo.unobserve(t)}),{threshold:.15});
+document.querySelectorAll('.card,.ev,.ing,.gap,.ring').forEach((el,i)=>{if(!RM){el.classList.add('rv');el.style.transitionDelay=`${(i%5)*70}ms`}rvo.observe(el)});
+document.querySelectorAll('.rv').forEach(el=>el.addEventListener('transitionend',()=>{el.style.transitionDelay=''},{once:true}));
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let parts=[],raf=null;
+const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};addEventListener('resize',size);size();
+function burst(){if(RM)return;const cols=['#16a9b0','#ffc83d','#f2584a','#ffffff','#7b5cd6'];for(let i=0;i<160;i++)parts.push({x:innerWidth*(.2+Math.random()*.6),y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:4+Math.random()*6,c:cols[i%5],a:Math.random()*6,s:(Math.random()-.5)*.3,life:0});if(!raf)raf=requestAnimationFrame(tickFx)}
+function tickFx(){const d=devicePixelRatio;cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life<160&&p.y<innerHeight+40);parts.forEach(p=>{p.life++;p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;cx.save();cx.translate(p.x*d,p.y*d);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r*d/2,-p.r*d/4,p.r*d,p.r*d/2);cx.restore()});raf=parts.length?requestAnimationFrame(tickFx):(cx.clearRect(0,0,cv.width,cv.height),null)}
+document.getElementById('party').addEventListener('click',burst);
+lamp.addEventListener('dblclick',burst);
+
 setCur(0);if(innerWidth<600)document.getElementById('noor').classList.add('hide');
 
+let mapPts=[];
+const moveTok=()=>{const t=document.getElementById('tok');if(!t||!mapPts.length)return;const so=(()=>{let n=0;for(let j=0;j<=cur;j++){const m=secs[j].id.match(/^s([1-7])$/);if(m)n=Math.min(+m[1],6)}return n})();const k=Math.min(Math.max(so-1,0),5);const[x,y]=mapPts[k];t.style.transform=`translate(${x}px,${y}px)`;ms.querySelectorAll('.stn').forEach((g,j)=>g.classList.toggle('done',j<so))};
 const ms=document.getElementById('mapsvg'),mf=document.getElementById('map');
 const draw=()=>{const W=mf.clientWidth,H=mf.clientHeight;if(!W)return;const narrow=W<560;const r=narrow?24:Math.min(34,W/26);
 const pts=stops.map((_,i)=>narrow?[40+(i%2)*34,34+i*(H-68)/5]:[r+30+i*(W-2*r-120)/5,H/2+(i%2?1:-1)*H*.17]);
 let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=narrow?` C${a} ${(b+e)/2} ${c} ${(b+e)/2} ${c} ${e}`:` C${(a+c)/2} ${b} ${(a+c)/2} ${e} ${c} ${e}`}
 const cols=['#16a9b0','#ffc83d','#f2584a','#16a9b0','#ffc83d','#f2584a'];
-let out=`<path d="${d}" fill="none" stroke="var(--track)" stroke-width="${narrow?16:22}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--sun)" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>`;
+let out=`<path d="${d}" fill="none" stroke="var(--track)" stroke-width="${narrow?16:22}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--sun)" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" class="ants"/>`;
 pts.forEach(([x,y],i)=>{const up=i%2===0;const lx=narrow?x+r+14:x,ly=narrow?y+5:(up?y-r-14:y+r+24);
 out+=`<g class="stn" tabindex="0" role="link" aria-label="Go to stop ${i+1}: ${stops[i]}" data-i="${i+1}"><ellipse cx="${x}" cy="${y+r*.75}" rx="${r*.95}" ry="${r*.3}" fill="#000" opacity=".1"/><circle cx="${x}" cy="${y}" r="${r}" fill="${cols[i]}"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M${x-r*.6} ${y-r*.45}a${r*.8} ${r*.8} 0 0 1 ${r*.7}-${r*.35}" stroke="#fff" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/><text class="num" x="${x}" y="${y+8}" text-anchor="middle">${i+1}</text><text x="${lx}" y="${ly}" text-anchor="${narrow?'start':'middle'}">${stops[i]}</text></g>`});
 const fx=narrow?W-34:W-24,fy=narrow?H-24:H*.5;
 out+=`<g transform="translate(${fx-20} ${fy-20})"><path d="M8 40V4" stroke="var(--ink)" stroke-width="3"/><path d="M9 5h24l-6 7 6 7H9z" fill="var(--coral)"/></g>`;
-ms.innerHTML=out};
+out+=`<g id="tok" style="transform:translate(${pts[0][0]}px,${pts[0][1]}px)"><circle class="halo" r="${r+6}" fill="none" stroke="var(--sun)" stroke-width="6"/><circle r="${r+7}" fill="none" stroke="var(--coral)" stroke-width="4" stroke-dasharray="6 6"/></g>`;
+ms.innerHTML=out;mapPts=pts;moveTok()};
 const ro=new ResizeObserver(draw);ro.observe(mf);
-ms.addEventListener('click',e=>{const st=e.target.closest('.stn');if(st)goTo(+st.dataset.i)});
-ms.addEventListener('keydown',e=>{const st=e.target.closest('.stn');if(st&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goTo(+st.dataset.i)}});
+ms.addEventListener('click',e=>{const st=e.target.closest('.stn');if(st)goTo(secs.indexOf(document.getElementById('s'+st.dataset.i)))});
+ms.addEventListener('keydown',e=>{const st=e.target.closest('.stn');if(st&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goTo(secs.indexOf(document.getElementById('s'+st.dataset.i)))}});
 }
 </script>
 </body>
