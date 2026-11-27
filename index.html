@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Our Classrooms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a cheerful children's storybook for teachers, warm and clear, never noisy
+   IDEA a board-game path through the session; each section is a stop, a lantern mascot (Noor) walks you along
+   PICTURE the illustrated path map in the first screen; Noor floats bottom-right with a speech bubble for every stop
+   COLOUR sky turquoise leads, sunshine yellow supports, coral marks what matters; ink deep blue-black
+   TYPE Baloo 2 rounded display + Nunito text
+   LAYOUT title across the top, full-width path map beneath; sections as full-width bands, phone stacks title, map, content */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f2129);
+--ink:light-dark(#17283a,#eef6f7);
+--soft:light-dark(#4b5d6e,#b8cbd1);
+--sky:light-dark(#16a9b0,#1aa3aa);
+--skyband:light-dark(#d9f4f4,#123640);
+--sun:light-dark(#ffc83d,#ffcf52);
+--sunband:light-dark(#fff3cc,#2d2a18);
+--coral:light-dark(#f2584a,#ff7466);
+--coralband:light-dark(#ffe3df,#3a1f1f);
+--card:light-dark(#ffffff,#16303a);
+--line:light-dark(#cfe3e6,#2b4b55);
+--track:light-dark(#eaf3f4,#20404a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px);font-weight:800}
+h2{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h3{font-size:22px;font-weight:700;line-height:1.15}
+p{margin:.4em 0 0;max-width:66ch}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:19px;color:var(--soft);max-width:60ch}
+.stop{display:inline-flex;align-items:center;gap:10px;font:700 17px "Baloo 2",sans-serif;color:var(--sky);margin-bottom:10px}
+.stop b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sun);color:#17283a;font-size:19px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.hero{background:var(--sky);color:#fff;padding-bottom:0;overflow:hidden}
+.hero h1{color:#fff;max-width:14ch}
+.hero .sub{font-size:20px;color:#effcfc;margin-top:14px;max-width:46ch}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pill{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45);border-radius:99px;padding:6px 16px;font-weight:700;font-size:15px;color:#fff}
+.board{margin:34px calc(-1*max(5vw,16px)) 0;background:var(--bg);border-radius:32px 32px 0 0;padding:18px 18px 8px}
+.fig{position:relative;height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .stn{cursor:pointer}
+.fig .stn:focus-visible circle{stroke:var(--coral);stroke-width:5}
+.fig text{font:700 15px Nunito,sans-serif;fill:var(--ink)}
+.fig .num{font:800 22px "Baloo 2",sans-serif;fill:#17283a}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px}
+.sunbg{background:var(--sunband)}
+.skybg{background:var(--skyband)}
+.coralbg{background:var(--coralband)}
+.bars{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:15px}
+.bar{height:22px;background:var(--track);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--sky)}
+.bar i.hot{background:var(--coral)}
+.row span:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:center;margin-top:22px;background:var(--card);border:3px solid var(--coral);border-radius:24px;padding:22px}
+.big{font:800 clamp(44px,6vw,64px)/1 "Baloo 2",sans-serif;color:var(--coral)}
+.gap .vs{font:800 26px "Baloo 2",sans-serif;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px;background:var(--track);color:var(--ink);white-space:nowrap}
+.chip.zero{opacity:.55}
+.prompt{font-size:16px;line-height:1.5;background:var(--track);border-radius:16px;padding:16px;margin-top:12px;white-space:pre-wrap}
+.tag{display:inline-block;font-weight:800;font-size:14px;border-radius:99px;padding:3px 12px;margin-bottom:8px}
+.tag.bad{background:var(--coralband);color:var(--coral)}
+.tag.good{background:var(--skyband);color:var(--sky)}
+.tag.free{background:var(--sunband);color:light-dark(#7a5a00,#ffd86b)}
+.recipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px}
+.ing{background:var(--card);border-radius:20px;padding:16px;border:2px solid var(--line);position:relative}
+.ing svg{width:44px;height:44px;display:block;margin-bottom:6px}
+.ing h3{font-size:20px}
+.ing p{font-size:15px;color:var(--soft)}
+button,.btn{font:800 16px Nunito,sans-serif;border:0;border-radius:99px;padding:11px 20px;min-height:44px;cursor:pointer;background:var(--sky);color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+button:hover{filter:brightness(1.06)}
+button:active{transform:translateY(2px);box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button.ghost{background:var(--track);color:var(--ink)}
+button.sun{background:var(--sun);color:#17283a}
+.tool{display:flex;flex-direction:column;gap:6px}
+.tool .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:800 24px "Baloo 2",sans-serif;color:#fff}
+.tool .use{font-size:15px;color:var(--soft)}
+.tool .demo{margin-top:auto;padding-top:10px;border-top:2px dashed var(--line);font-size:15px}
+.ideas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ideas button{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none;font-weight:700}
+.ideas button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#17283a}
+label{font-weight:800;font-size:15px;display:block;margin-bottom:4px}
+input,select{font:16px Nunito,sans-serif;width:100%;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.out{margin-top:16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.ok{font-weight:800;color:var(--sky);font-size:15px}
+.timerbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;margin-top:26px}
+.ring{width:230px;height:230px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font:800 54px "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.tasks .prompt{font-size:15px}
+.rule{display:flex;gap:16px;align-items:flex-start}
+.rule .ico{flex:none;width:56px;height:56px}
+.everyday{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
+.ev{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.ev i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 17px "Baloo 2",sans-serif;font-style:normal;color:#fff}
+.ev h3{font-size:18px}
+.ev p{font-size:14.5px;color:var(--soft);margin-top:2px}
+.ev .tag{font-size:12.5px;padding:1px 9px;margin:6px 0 0}
+.frame{margin-top:20px;border:3px solid var(--sky)}
+.frame .q{font:700 clamp(22px,2.6vw,28px)/1.25 "Baloo 2",sans-serif;margin:0 0 8px;max-width:none}
+.end{background:var(--sun);color:#17283a;text-align:left}
+.end h2{color:#17283a}
+.end .lead{color:#3d3a2a}
+footer{background:#17283a;color:#cfe0e4;padding:26px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.small{font-size:14px;color:var(--soft)}
+/* mascot */
+#noor{position:fixed;right:max(16px,2vw);bottom:16px;z-index:20;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+#noor>*{pointer-events:auto}
+.bubble{background:var(--card);color:var(--ink);border:3px solid var(--sky);border-radius:22px 22px 6px 22px;padding:14px 16px 12px;width:min(270px,calc(100vw - 140px));box-shadow:0 8px 0 rgba(22,169,176,.18);margin-bottom:58px;transition:opacity .25s,transform .25s}
+.bubble p{margin:0;font-size:14.5px;line-height:1.42}
+.bubble .nav{display:flex;gap:8px;margin-top:10px}
+.bubble .nav button{padding:8px 14px;min-height:40px;font-size:14px}
+#noor.hide .bubble{opacity:0;transform:translateY(10px) scale(.95);pointer-events:none}
+.lamp{width:104px;height:150px;flex:none;background:none;border:0;padding:0;cursor:pointer;box-shadow:none;animation:bob 3.2s ease-in-out infinite}
+.lamp:active{transform:none}
+.lamp svg{width:100%;height:100%;overflow:visible}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media (prefers-reduced-motion:reduce){.lamp{animation:none}html{scroll-behavior:auto}}
+.ev{flex-direction:column}
+@media(max-width:1100px){.everyday{grid-template-columns:repeat(2,minmax(0,1fr))}.ev{flex-direction:row}}
+@media(max-width:980px){.recipe{grid-template-columns:repeat(3,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.grid2,.tasks,.form{grid-template-columns:minmax(0,1fr)}.timerbox{grid-template-columns:minmax(0,1fr);justify-items:center}}
+@media(max-width:600px){.recipe,.grid3,.everyday{grid-template-columns:minmax(0,1fr)}.fig{height:430px}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.4em}.gap{grid-template-columns:minmax(0,1fr)}.lamp{width:70px;height:100px}.bubble{margin-bottom:34px;width:calc(100vw - 110px)}.ring{width:200px;height:200px}}
+</style>
+</head>
+<body>
+
+<section class="band hero" id="s0">
+  <div class="wrap">
+    <h1>AI in Our Classrooms</h1>
+    <p class="sub">A friendly, hands-on afternoon for the HDIS teaching team: what AI can do for us, how to ask it well, and how to use it wisely.</p>
+    <div class="meta"><span class="pill">Hamilton Downtown Islamic School</span><span class="pill">Professional development</span><span class="pill">About 60 minutes</span></div>
+    <div class="board">
+      <div class="fig" id="map" role="img" aria-label="Path of six stops for today's session"><svg id="mapsvg"></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s1">
+  <div class="wrap">
+    <div class="stop"><b>1</b> What you told us</div>
+    <h2>Seven of you answered the survey. Here is what you said.</h2>
+    <p class="lead">Most of us use AI a few times a month for simple tasks. Everyone wants to see more tools, and most of you want to try them hands-on.</p>
+    <div class="grid3">
+      <div class="card"><h3>What you want to learn</h3><div class="bars" id="b-want"></div></div>
+      <div class="card"><h3>What you use AI for now</h3><div class="bars" id="b-use"></div></div>
+      <div class="card"><h3>What worries you</h3><div class="bars" id="b-worry"></div></div>
+    </div>
+    <div class="gap">
+      <div><div class="big">5 of 7</div><p>rate their prompt writing <b>4 or 5 out of 5</b></p></div>
+      <div class="vs">but</div>
+      <div><div class="big">3 of 7</div><p>say AI gives answers that are <b>too general</b>, and 3 say it gives <b>wrong</b> answers</p></div>
+    </div>
+    <p class="small" style="margin-top:14px">Tools you have used:</p>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<section class="band sunbg" id="s2">
+  <div class="wrap">
+    <div class="stop"><b>2</b> The secret</div>
+    <h2>Context beats clever words</h2>
+    <p class="lead">AI doesn't know your class. Give it what a new supply teacher would need, and generic answers turn into useful ones.</p>
+    <div class="grid2">
+      <div class="card"><span class="tag bad">What most people type</span><div class="prompt">Make a worksheet about the water cycle.</div><p class="small">Result: a generic page pitched at no one in particular.</p></div>
+      <div class="card"><span class="tag good">With context</span><div class="prompt" id="p-good">I teach Grade 2 at a small Islamic school in Hamilton. 6 of my 18 students are beginner ESL learners (Arabic and Urdu speakers). Yesterday we watched drops form on a cold glass of ice water.
+
+Make a one-page worksheet on evaporation, condensation and precipitation:
+- 4 picture-labelling questions
+- 3 fill-in-the-blanks with a word bank
+- 1 "draw what you saw" box
+Use short sentences (8 words or fewer) and simple words.</div><div class="actions"><button class="ghost" data-copy="p-good">Copy prompt</button></div></div>
+    </div>
+    <h3 style="margin-top:36px">The recipe: five ingredients</h3>
+    <div class="recipe">
+      <div class="ing"><svg viewBox="0 0 44 44"><circle cx="22" cy="15" r="8" fill="#16a9b0"/><path d="M8 40c0-9 6-14 14-14s14 5 14 14z" fill="#16a9b0"/></svg><h3>Who</h3><p>Grade, class size, ESL or support needs.</p></div>
+      <div class="ing"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="#f2584a"/><circle cx="22" cy="22" r="11" fill="#fff"/><circle cx="22" cy="22" r="5" fill="#f2584a"/></svg><h3>Goal</h3><p>What should students know or do afterwards?</p></div>
+      <div class="ing"><svg viewBox="0 0 44 44"><rect x="6" y="8" width="14" height="30" rx="3" fill="#ffc83d"/><rect x="24" y="8" width="14" height="30" rx="3" fill="#16a9b0"/><path d="M6 14h14M24 14h14" stroke="#17283a" stroke-width="2" opacity=".3"/></svg><h3>Know</h3><p>What they've already done or learned.</p></div>
+      <div class="ing"><svg viewBox="0 0 44 44"><rect x="9" y="5" width="26" height="34" rx="4" fill="#16a9b0"/><path d="M14 14h16M14 21h16M14 28h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><h3>Shape</h3><p>Format, length, number of questions, reading level.</p></div>
+      <div class="ing"><svg viewBox="0 0 44 44"><path d="M22 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffc83d" stroke="#e0a400" stroke-width="2" stroke-linejoin="round"/></svg><h3>Example</h3><p>Paste one you like, or describe the tone.</p></div>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <h3>Bonus tip: let it interview you</h3>
+      <p>End any prompt with: <b>"Before you start, ask me any questions you need to do this well."</b> AI will ask for the context you forgot to give.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s3">
+  <div class="wrap">
+    <div class="stop"><b>3</b> Toolbox tour</div>
+    <h2>Same skill, different tools</h2>
+    <p class="lead">ChatGPT, Gemini and Claude are more alike than different, so your prompting skill works in all of them. Specialised tools are worth it when they do something a chat box can't.</p>
+    <div class="grid3" id="tools"></div>
+    <p class="small" style="margin-top:14px">Plans and features change often. Free plans are enough for everything shown today.</p>
+  </div>
+</section>
+
+<section class="band skybg" id="s4">
+  <div class="wrap">
+    <div class="stop"><b>4</b> Build together</div>
+    <h2>Your idea, built live</h2>
+    <p class="lead">Call out an idea for your class. We'll describe it to Claude and watch it build a working game or tool in a couple of minutes.</p>
+    <div class="ideas" id="ideas"></div>
+    <div class="form">
+      <div><label for="f-grade">Grade</label><input id="f-grade" value="Kindergarten"></div>
+      <div><label for="f-subj">Subject</label><input id="f-subj" value="Arabic"></div>
+      <div><label for="f-idea">What should it be?</label><input id="f-idea" value="a matching game for the first 8 Arabic letters"></div>
+    </div>
+    <div class="card out"><span class="tag good">Prompt for Claude</span><div class="prompt" id="p-build"></div>
+      <div class="actions"><button id="copy-build" data-copy="p-build">Copy prompt</button><span class="ok" id="ok-build" aria-live="polite"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s5">
+  <div class="wrap">
+    <div class="stop"><b>5</b> Your turn</div>
+    <h2>Fifteen minutes on something you need this week</h2>
+    <p class="lead">Pick a real task, copy a starter prompt, and fill in the details for your own class. Use any tool you like.</p>
+    <div class="timerbox">
+      <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--track)" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="var(--coral)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100"/></svg><div class="t" id="clock">15:00</div></div>
+      <div><h3>Practice timer</h3><p>Press start when everyone is logged in. Stuck? Raise a hand, or ask the AI "What else do you need to know?"</p>
+        <div class="actions"><button class="sun" id="t-go">Start</button><button class="ghost" id="t-reset">Reset</button><button class="ghost" id="t-5">5 min</button><button class="ghost" id="t-15">15 min</button></div></div>
+    </div>
+    <div class="tasks" id="tasks"></div>
+  </div>
+</section>
+
+<section class="band coralbg" id="s6">
+  <div class="wrap">
+    <div class="stop"><b>6</b> Use it wisely</div>
+    <h2>You already use AI every day</h2>
+    <p class="lead">Most of us were using AI long before ChatGPT; it just wasn't called that. Some of these everyday tools are already generative AI too.</p>
+    <div class="everyday" id="everyday"></div>
+    <div class="card frame">
+      <p class="q">So the real question isn't <b>whether</b> we use AI. It's <b>which uses we choose</b>, and where we draw the line.</p>
+      <p>Concerns about accuracy, cheating, losing our own skills, privacy and the environment are fair, and 3 of us named over-reliance in the survey. Those concerns should shape our school's guidelines. Who would like to help write them?</p>
+    </div>
+    <h2 style="margin-top:48px">Four promises we make when we use AI</h2>
+    <div class="grid2">
+      <div class="card rule"><svg class="ico" viewBox="0 0 56 56"><rect x="8" y="10" width="40" height="36" rx="5" fill="#16a9b0"/><path d="M28 12v32" stroke="#fff" stroke-width="3"/><path d="M15 20h8M15 27h8M33 20h8M33 27h8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><div><h3>Check religious content at the source</h3><p>AI can misquote or invent ayat and hadith. Always verify against the mushaf or a trusted collection, or have NotebookLM work only from sources you trust.</p></div></div>
+      <div class="card rule"><svg class="ico" viewBox="0 0 56 56"><rect x="12" y="24" width="32" height="24" rx="5" fill="#f2584a"/><path d="M19 24v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#f2584a" stroke-width="5"/><circle cx="28" cy="35" r="4" fill="#fff"/></svg><div><h3>Protect student privacy</h3><p>No names, grades, photos or personal details in AI tools. Write "Student A" and add the name yourself afterwards.</p></div></div>
+      <div class="card rule"><svg class="ico" viewBox="0 0 56 56"><circle cx="28" cy="28" r="20" fill="#ffc83d"/><path d="M19 29l6 6 12-13" fill="none" stroke="#17283a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>AI drafts, you decide</h3><p>Read everything before it reaches a student or parent. You are the teacher. AI is a fast assistant who sometimes gets things wrong with confidence.</p></div></div>
+      <div class="card rule"><svg class="ico" viewBox="0 0 56 56"><path d="M10 40l18-28 18 28z" fill="#16a9b0"/><circle cx="28" cy="34" r="3" fill="#fff"/><path d="M28 20v9" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><div><h3>Teach honest use</h3><p>Show students when AI helps learning (explaining, quizzing) and when it replaces it (doing the work). Agree as a staff what's allowed in each grade.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band end" id="s7">
+  <div class="wrap">
+    <h2>One thing you'll try this week</h2>
+    <p class="lead">Before you leave, tell the person next to you one task you'll hand to AI before next Friday. Small and real is perfect.</p>
+    <div class="chips"><span class="chip" style="background:#fff">A worksheet for next week</span><span class="chip" style="background:#fff">Report card comment drafts</span><span class="chip" style="background:#fff">A leveled reading for ESL</span><span class="chip" style="background:#fff">A class game built with Claude</span><span class="chip" style="background:#fff">A parent newsletter</span></div>
+    <p style="margin-top:26px;font:800 26px 'Baloo 2',sans-serif">Jazakum Allahu khayran for learning together!</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Hamilton Downtown Islamic School · AI professional development</span><span>Survey data: 7 staff responses</span></div></footer>
+
+<div id="noor">
+  <div class="bubble" id="bubble" aria-live="polite"><p id="say"></p><div class="nav"><button class="ghost" id="prev">Back</button><button id="next">Next stop</button></div></div>
+  <button class="lamp" id="lamp" aria-label="Show or hide Noor's tips">
+    <svg viewBox="0 0 104 150">
+      <ellipse cx="52" cy="144" rx="30" ry="5" fill="#000" opacity=".12"/>
+      <path d="M52 4a9 9 0 1 0 7 15 7 7 0 1 1-7-15z" fill="#ffc83d"/>
+      <rect x="49" y="20" width="6" height="12" rx="3" fill="#d79a1e"/>
+      <path d="M26 46q26-22 52 0z" fill="#16a9b0"/><path d="M52 30q14 6 26 16H52z" fill="#0e8a90"/>
+      <rect x="22" y="44" width="60" height="8" rx="4" fill="#f2584a"/>
+      <path d="M24 52h56l-6 70H30z" fill="#16a9b0"/><path d="M52 52h28l-6 70H52z" fill="#0e8a90"/>
+      <rect x="32" y="60" width="40" height="52" rx="14" fill="#ffe27a"/><rect x="32" y="60" width="40" height="52" rx="14" fill="#fff6c9" opacity=".5"/>
+      <g id="eyes"><ellipse cx="44" cy="80" rx="4" ry="5.5" fill="#17283a"/><ellipse cx="60" cy="80" rx="4" ry="5.5" fill="#17283a"/><circle cx="45.5" cy="78" r="1.6" fill="#fff"/><circle cx="61.5" cy="78" r="1.6" fill="#fff"/></g>
+      <path d="M45 93q7 7 14 0" fill="none" stroke="#17283a" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="38" cy="90" r="4" fill="#f2584a" opacity=".45"/><circle cx="66" cy="90" r="4" fill="#f2584a" opacity=".45"/>
+      <rect x="26" y="120" width="52" height="9" rx="4.5" fill="#f2584a"/>
+      <path d="M36 129h32l-4 8H40z" fill="#16a9b0"/>
+      <path d="M24 70q-12 4-10 18" fill="none" stroke="#0e8a90" stroke-width="5" stroke-linecap="round"/>
+      <path d="M80 70q12-6 12-20" fill="none" stroke="#0e8a90" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+{
+const stops=["What you told us","The secret","Toolbox tour","Build together","Your turn","Use it wisely"];
+const lines=[
+"Assalamu alaikum! I'm Noor, your lantern guide. We'll walk this path one stop at a time. Press Next stop, or use the arrow keys.",
+"You told us a lot! Notice the gap: we feel confident with prompts, yet answers still come back generic. Let's fix that.",
+"Here's the big secret. It isn't fancy words, it's context. Try both prompts live and compare the results.",
+"Time to open the toolbox! Each tool has one superpower. NotebookLM answers only from your own documents.",
+"Your turn to dream it up! Tap an idea or type your own, copy the prompt, and paste it into Claude.",
+"Hands on keyboards! Start the timer and pick a starter prompt. I'll light the way.",
+"Surprise! AI is already in our phones, inboxes and Qur'an apps. So let's choose our uses wisely, with four promises.",
+"MashaAllah, you made it to the end! Share one thing you'll try this week."];
+const bars={
+want:[["Exploring AI tools",7],["Engaging class activities",4],["Appropriate student use",4],["Reducing workload",3],["Assessments and rubrics",2]],
+use:[["Worksheets",6],["Report card comments",5],["Teaching ideas",4],["Lesson planning",3],["Research and explaining",3]],
+worry:[["Answers too general",3,1],["Inaccurate answers",3,1],["Over-reliance on AI",3],["Which tools to use",3],["Islamic content accuracy",2]]};
+const fill=(id,d)=>{document.getElementById(id).innerHTML=d.map(([l,v,h])=>`<div class="row"><span>${l}</span><div class="bar"><i class="${h?'hot':''}" style="width:${v/7*100}%"></i></div><span>${v}/7</span></div>`).join('')};
+fill('b-want',bars.want);fill('b-use',bars.use);fill('b-worry',bars.worry);
+document.getElementById('chips').innerHTML=[["ChatGPT",6],["Gemini",4],["Canva AI",3],["Claude",2],["NotebookLM",0],["Copilot",0],["Perplexity",0]].map(([n,v])=>`<span class="chip ${v?'':'zero'}">${n} · ${v}</span>`).join('');
+
+const tools=[
+["Ch","#16a9b0","ChatGPT, Gemini, Claude","Everyday helpers for worksheets, ideas, emails and explanations. Pick one and get good at it.","Run the same context prompt in two of them and compare.","Free plans"],
+["Nb","#f2584a","NotebookLM","Answers only from documents you upload, with a link to the exact line. Also makes quizzes, flashcards and a podcast-style audio summary. Now also called Gemini Notebook.","Upload the parent handbook and ask about peanut butter, then play the audio overview.","Free with Google"],
+["Cl","#e0892b","Claude: build things","Describe a game, quiz or flashcard set in plain words and Claude builds a working version you can share.","Stop 4: build the room's idea live.","Free plan"],
+["Df","#3f8f5a","Diffit","Turns any text, PDF or topic into a reading at the level you choose, with vocabulary and questions. Great for ESL.","Level the Golden Age passage for Grade 3, then Grade 8.","Free Basic plan"],
+["Cv","#7b5cd6","Canva AI","Posters, slides and visual worksheets with AI help built in. Several of us already use it.","Turn the worksheet into a colourful printable.","Free for K-12 teachers"],
+["Ms","#2f6fd1","MagicSchool","Dozens of ready-made teacher tools: rubrics, report comments, IEP helpers, leveled texts.","Try the report card comment tool, with no real names.","Free plan"]];
+document.getElementById('tools').innerHTML=tools.map(([a,c,n,u,d,f])=>`<div class="card tool"><div class="ico" style="background:${c}">${a}</div><h3>${n}</h3><span><span class="tag free">${f}</span></span><div class="use">${u}</div><div class="demo"><b>Demo:</b> ${d}</div></div>`).join('');
+
+const ideas=[
+["Kindergarten","Arabic","a matching game for the first 8 Arabic letters"],
+["Grade 3","ESL","a picture vocabulary memory game for 12 classroom words"],
+["Grade 5","Islamic studies","a timeline quiz on the major events of the Seerah"],
+["Grade 2","Science","a drag-and-drop water cycle diagram to label"],
+["Grade 4","Math","a times-tables race game with a timer and stars"]];
+const ib=document.getElementById('ideas');
+ib.innerHTML=ideas.map((x,i)=>`<button aria-pressed="${i?'false':'true'}" data-i="${i}">${x[0]} · ${x[2].split(' ').slice(1,4).join(' ')}</button>`).join('');
+const g=document.getElementById('f-grade'),s=document.getElementById('f-subj'),id=document.getElementById('f-idea'),pb=document.getElementById('p-build');
+const build=()=>{pb.textContent=`Build me ${id.value||'a simple learning game'} for ${g.value||'my'} students in ${s.value||'my subject'}. I teach at a small Islamic school.
+
+Make it:
+- big, bright and easy to use on a classroom screen or tablet
+- playable in under 5 minutes, with cheerful feedback for right answers
+- free of any real student names or personal information
+
+If something about my class would help you do this better, ask me first.`};
+ib.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=ideas[+b.dataset.i];g.value=x[0];s.value=x[1];id.value=x[2];ib.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));build()});
+[g,s,id].forEach(el=>el.addEventListener('input',build));build();
+
+const everyday=[
+["Ph","#16a9b0","Your phone","Autocorrect, predictive text, face unlock, and photos sorted by face or searched by \"beach\".",0],
+["@","#f2584a","Email","Spam filters, plus Gmail suggesting replies and finishing your sentences.",1],
+["G","#2f6fd1","Google Search","Results are ranked by AI, and the summaries now shown at the top are written by AI.",1],
+["Tr","#3f8f5a","Google Translate","Used with parents in Arabic, Urdu and more. It runs on the same kind of technology as ChatGPT.",1],
+["Mp","#e0892b","Maps","Traffic predictions, arrival times and rerouting around a crash.",0],
+["Ab","#7b5cd6","Spell and grammar check","The red and blue underlines in Word, Google Docs and Grammarly.",0],
+["CC","#16a9b0","Live captions","Automatic subtitles on YouTube, Zoom and Teams use speech recognition.",0],
+["Q","#f2584a","Qur'an apps","Some, like Tarteel, listen to your recitation, follow along and point out mistakes.",0],
+["Yt","#2f6fd1","Recommendations","What YouTube, Netflix and Amazon suggest you watch or buy next.",0],
+["$","#3f8f5a","Your bank","The fraud alert when a purchase looks unusual.",0]];
+document.getElementById('everyday').innerHTML=everyday.map(([a,c,h,p,gen])=>`<div class="ev"><i style="background:${c}">${a}</i><div><h3>${h}</h3><p>${p}</p>${gen?'<span class="tag free">Generative AI</span>':''}</div></div>`).join('');
+
+const tasks=[
+["Worksheet","Make a one-page worksheet on [topic] for my Grade [_] class. [Number] students are ESL beginners. They already know [_]. Include [question types]. Use short sentences and a word bank."],
+["Report card comments","Write a report card comment for Student A in Grade [_], [subject]. Strengths: [_]. Next step: [_]. Warm and professional, 3 sentences. I will add the name later."],
+["Parent letter","Write a short, friendly letter to parents about [event or unit]. Include the date, what to bring, and why it matters for learning. Keep it under 150 words and easy to translate."],
+["Lesson ideas","Give me 5 hands-on ways to teach [concept] to Grade [_] in 40 minutes, using only basic classroom materials. One idea should work for students who can't read yet."]];
+document.getElementById('tasks').innerHTML=tasks.map(([h,p],i)=>`<div class="card"><h3>${h}</h3><div class="prompt" id="tp${i}">${p}</div><div class="actions"><button class="ghost" data-copy="tp${i}">Copy prompt</button></div></div>`).join('');
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).textContent;const old=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied!'}catch(err){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Selected: press Ctrl+C'}setTimeout(()=>b.textContent=old,1800)});
+
+let total=900,left=900,tick=null;
+const clock=document.getElementById('clock'),arc=document.getElementById('arc'),go=document.getElementById('t-go');
+const show=()=>{clock.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;arc.setAttribute('stroke-dasharray',`${left/total*100} 100`)};
+const stop=()=>{clearInterval(tick);tick=null;go.textContent=left?'Start':'Done!'};
+go.addEventListener('click',()=>{if(tick){stop();return}if(!left)left=total;go.textContent='Pause';tick=setInterval(()=>{left--;show();if(left<=0)stop()},1000)});
+const setT=m=>{stop();total=left=m*60;go.textContent='Start';show()};
+document.getElementById('t-reset').addEventListener('click',()=>setT(total/60));
+document.getElementById('t-5').addEventListener('click',()=>setT(5));
+document.getElementById('t-15').addEventListener('click',()=>setT(15));
+show();
+
+const secs=[...document.querySelectorAll('section.band')];
+let cur=0;const say=document.getElementById('say'),nx=document.getElementById('next'),pv=document.getElementById('prev');
+const setCur=i=>{cur=i;say.textContent=lines[i];nx.textContent=i>=secs.length-1?'Back to top':'Next stop';pv.disabled=i===0;pv.style.opacity=i?1:.5};
+const goTo=i=>{i=(i+secs.length)%secs.length;secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setCur(i)};
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)setCur(secs.indexOf(en.target))})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(x=>io.observe(x));
+nx.addEventListener('click',()=>goTo(cur+1));pv.addEventListener('click',()=>goTo(cur-1));
+document.getElementById('lamp').addEventListener('click',()=>document.getElementById('noor').classList.toggle('hide'));
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key==='ArrowRight'||e.key==='n'){e.preventDefault();goTo(cur+1)}if(e.key==='ArrowLeft'||e.key==='p'){e.preventDefault();goTo(cur-1)}});
+setCur(0);if(innerWidth<600)document.getElementById('noor').classList.add('hide');
+
+const ms=document.getElementById('mapsvg'),mf=document.getElementById('map');
+const draw=()=>{const W=mf.clientWidth,H=mf.clientHeight;if(!W)return;const narrow=W<560;const r=narrow?24:Math.min(34,W/26);
+const pts=stops.map((_,i)=>narrow?[40+(i%2)*34,34+i*(H-68)/5]:[r+30+i*(W-2*r-120)/5,H/2+(i%2?1:-1)*H*.17]);
+let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=narrow?` C${a} ${(b+e)/2} ${c} ${(b+e)/2} ${c} ${e}`:` C${(a+c)/2} ${b} ${(a+c)/2} ${e} ${c} ${e}`}
+const cols=['#16a9b0','#ffc83d','#f2584a','#16a9b0','#ffc83d','#f2584a'];
+let out=`<path d="${d}" fill="none" stroke="var(--track)" stroke-width="${narrow?16:22}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--sun)" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>`;
+pts.forEach(([x,y],i)=>{const up=i%2===0;const lx=narrow?x+r+14:x,ly=narrow?y+5:(up?y-r-14:y+r+24);
+out+=`<g class="stn" tabindex="0" role="link" aria-label="Go to stop ${i+1}: ${stops[i]}" data-i="${i+1}"><ellipse cx="${x}" cy="${y+r*.75}" rx="${r*.95}" ry="${r*.3}" fill="#000" opacity=".1"/><circle cx="${x}" cy="${y}" r="${r}" fill="${cols[i]}"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M${x-r*.6} ${y-r*.45}a${r*.8} ${r*.8} 0 0 1 ${r*.7}-${r*.35}" stroke="#fff" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/><text class="num" x="${x}" y="${y+8}" text-anchor="middle">${i+1}</text><text x="${lx}" y="${ly}" text-anchor="${narrow?'start':'middle'}">${stops[i]}</text></g>`});
+const fx=narrow?W-34:W-24,fy=narrow?H-24:H*.5;
+out+=`<g transform="translate(${fx-20} ${fy-20})"><path d="M8 40V4" stroke="var(--ink)" stroke-width="3"/><path d="M9 5h24l-6 7 6 7H9z" fill="var(--coral)"/></g>`;
+ms.innerHTML=out};
+const ro=new ResizeObserver(draw);ro.observe(mf);
+ms.addEventListener('click',e=>{const st=e.target.closest('.stn');if(st)goTo(+st.dataset.i)});
+ms.addEventListener('keydown',e=>{const st=e.target.closest('.stn');if(st&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goTo(+st.dataset.i)}});
+}
+</script>
+</body>
+</html>
